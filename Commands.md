@@ -32,15 +32,14 @@ command:
     # If enabled is not set, it will default to true.
     enabled: true
 
-    # The name of the command.
     # Every command must have a name.
     name: "name"
 
-    # Any command can have infinite aliases.
+    # Every command can have unlimited aliases.
     # Aliases are alternative command names that will execute the same command.
     aliases: ["name2", "name3"]
 
-    # The permission to execute the command.
+    # Every command can have permission to execute the command.
     # If the permission is not set, it will default so anyone can execute the command.
     permission: "leaf.name"
 ```
