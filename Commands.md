@@ -1,5 +1,3 @@
-A Velocity Proxy Plugin
-
 # Commands
 
 | Identifier | Syntax | Description |
