@@ -137,10 +137,6 @@ Create your own custom placeholders that can change depending on conditions.
 
 ### Match condition
 
-A match condition can be used to match options to a value. 
-
-> The value will be parsed and try to match to one of the options, if it doesn't match any it will use the `Default` value.
-
 `MATCH:[value]`
 
 ```yml
@@ -150,12 +146,11 @@ condition: "MATCH:<server>"
     TestingServer: '&e&lTest Server'
 ```
 
+A match condition can be used to match options to a value. 
+
+> The value will be parsed and try to match to one of the options, if it doesn't match any it will use the `Default` value.
+
 ### Permission condition
-
-A permission condition can be used to match a permission to a value.
-
-> The value will be parsed by replacing the `?` with the option and checking if the player has the permission.
-> The plugin will check this in the options order.
 
 `PERMISSION:[permission]`
 
@@ -165,5 +160,10 @@ condition: "PERMISSION:leaf.rank.?"
     Default: "&f"
     admin: "&a"
 ```
+
+A permission condition can be used to match a permission to a value.
+
+> The value will be parsed by replacing the `?` with the option and checking if the player has the permission.
+> The plugin will check this in the options order.
 
 If the player has `leaf.rank.admin` it will return `&a`
