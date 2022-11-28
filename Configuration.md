@@ -161,9 +161,9 @@ A permission condition can be used to match a permission to a value.
 
 ```yml
 condition: "PERMISSION:leaf.rank.?"
-    options:
-      Default: "&f"
-      admin: "&a"
+  options:
+    Default: "&f"
+    admin: "&a"
 ```
 
 If the player has `leaf.rank.admin` it will return `&a`
