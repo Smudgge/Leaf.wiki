@@ -1,4 +1,4 @@
-# Messages
+# Configuration
 
 `messages.yml`
 ```yaml
@@ -46,13 +46,13 @@ messages:
   invalid_arguments: "{error_colour}Incorrect arguments. %command%"
 ```
 
-## Conditional placeholders
+# Conditional placeholders
 
 Create your own custom placeholders that can change depending on conditions.
 
 > Format : `[Condition]:[value]`
 
-### Match condition
+## Match condition
 
 `MATCH:[value]`
 
@@ -67,7 +67,7 @@ A match condition can be used to match options to a value.
 
 > The value will be parsed and try to match to one of the options, if it doesn't match any it will use the `Default` value.
 
-### Permission condition
+## Permission condition
 
 `PERMISSION:[permission]`
 
