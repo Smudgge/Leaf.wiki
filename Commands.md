@@ -198,6 +198,35 @@ info:
 
 Used to send information to the command sender.
 
+## List
+
+`Example`
+```yaml
+list:
+  type: "list"
+  enable: true
+  name: "staff"
+  permission: "staff"
+
+  header: "&8&m&l-----&r &a&lStaff List &8&m&l-----'"
+  footer: "&8&m&l---------------------"
+
+  list:
+
+    # The order of the list
+    admin:
+      permission: "leaf.rank.admin"
+      header: '&7[&f%amount%&7] &c&lAdmins'
+
+      # Placeholders will parse in terms of the player.
+      section: '&7- &f%player% {server}'
+```
+
+Used to get a list of players.
+
+- Vanished players will only show if there is a player that is not able to vanish on the server and they have the same permission as the vanished player.
+- Console will show all players.
+
 ## Reload
 
 `Example`
