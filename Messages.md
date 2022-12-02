@@ -54,7 +54,7 @@ These placeholders can be used in any message.
 |-|-|
 | `<player>` | Returns the players name. |
 | `<server>` | Returns the name of the server. |
-| `<vanished` | Returns true if the player is in vanish. |
+| `<vanished>` | Returns true if the player is in vanish. |
 | `<version>` | Returns the version of the plugin |
 
 # Conditional placeholders
