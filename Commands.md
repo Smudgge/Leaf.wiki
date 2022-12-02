@@ -15,13 +15,45 @@ vanish_permission: "leaf.vanishable"
 
 commands:
 
-  # I'd love if you kept this command on your server <3
-  # Shows information about this plugin.
+  alert:
+    type: "alert"
+    enabled: true
+    name: "alert"
+    permission: "leaf.alert"
+    # %message% returns the command argument
+    message: "&8&l[&f&lAlert&8&l]&r &a%message%"
+
+  alertraw:
+    type: "alertraw"
+    enabled: true
+    name: "alertraw"
+    permission: "leaf.alertraw"
+
+  staffchat:
+    type: "chat"
+    enabled: true
+    name: "staffchat"
+    aliases: [ "sc" ]
+    permission: "leaf.staffchat"
+    # %player% : The players name.
+    # %message% : The message the player has sent.
+    format: "{server_formatted} {rank_colour}%player% &7: {vanish_colour}%message%"
+
+  find:
+    type: "find"
+    enabled: true
+    name: "find"
+    permission: "leaf.find"
+    not_found: "{error_colour}Player could not be found."
+    # Placeholders will parse in terms of the player to find.
+    found: "{message} Player was found on {server_formatted}"
+
   info:
+    # I'd love if you kept this command on your server <3
+    # Shows information about this plugin.
     type: "info"
     enabled: true
     name: "leaf"
-
     message:
       - "&8&m&l------&r &a&lLeaf &8&m&l------"
       - "&7"
@@ -31,44 +63,57 @@ commands:
       - "&7"
       - "&8&m&l-----------------"
 
+  stafflist:
+    type: "list"
+    enable: true
+    name: "stafflist"
+    permission: "leaf.stafflist"
+    header: "&8&m&l-----&r &a&lStaff List &8&m&l-----'"
+    footer: "&8&m&l---------------------"
+    list:
+      admin:
+        permission: "leaf.rank.admin"
+        header: '&7[&f%amount%&7] &c&lAdmins'
+        # Placeholders will parse in terms of the player.
+        section: '&7- &f%player% {server}'
+
   reload:
     type: "reload"
     enabled: true
     name: "leafreload"
     permission: "leaf.reload"
-
     message: "{message} Reloaded all configs! <3"
 
-  alert:
-    type: "alert"
-    enabled: true
-    name: "alert"
-    permission: "leaf.alert"
+  report:
+    type: "report"
+    enable: true
+    name: "report"
+    permission: "leaf.report.use"
+    see_report: "leaf.report.see"
+    message: "&f%player% {server_formatted} &chas reported &7: &f%message%"
 
-    # %message% returns the command argument
-    message: "&8&l[&f&lAlert&8&l]&r &a%message%"
+  send:
+    type: "send"
+    enable: true
+    name: "send"
+    permission: "leaf.send"
+    message: "{message} Sending %from% to %to%"
 
-  find:
-    type: "find"
-    enabled: true
-    name: "find"
-    permission: "leaf.find"
+  servers:
+    type: "servers"
+    enable: true
+    name: "servers"
+    permission: "leaf.servers"
 
-    not_found: "{error_colour}Player could not be found."
+    order:
+      - name_of_a_server
+      - testing1
+      - testing2
 
-    # Placeholders will parse in terms of the player to find.
-    found: "{message} Player was found on {server_formatted}"
-
-  staffchat:
-    type: "chat"
-    enabled: true
-    name: "staffchat"
-    aliases: [ "sc" ]
-    permission: "leaf.staffchat"
-
-    # %player% : The players name.
-    # %message% : The message the player has sent.
-    format: "{server_formatted} {rank_colour}%player% &7: {vanish_colour}%message%"
+    header: '&8&m&l------&r &a&lServers &8&m&l------'
+    # Placeholders registered in context of the server.
+    server: '{server_formatted} &f%online% &7Online Players'
+    footer: '&8&m&l---------------------'
 ```
 
 # Command format
@@ -241,3 +286,59 @@ reload:
 ```
 
 Used to reload the plugin.
+
+## Report
+
+`Example`
+```yaml
+report:
+  type: "report"
+  enable: true
+  name: "report"
+  permission: "leaf.report.use"
+  see_report: "leaf.report.see"
+  message: "&f%player% {server_formatted} &chas reported &7: &f%message%"
+```
+
+> Requires arguments `[message]`
+
+Used to send a message to certain players.
+
+## Send
+
+`Example`
+```yaml
+send:
+  type: "send"
+  enable: true
+  name: "send"
+  permission: "leaf.send"
+  message: "{message} Sending %from% to %to%"
+```
+
+> Requires arguments `[from] [to]`
+
+Used to send specific players to a server.
+
+## Servers
+
+`Example`
+```yaml
+servers:
+  type: "servers"
+  enable: true
+  name: "servers"
+  permission: "leaf.servers"
+
+  order:
+    - name_of_a_server
+    - testing1
+    - testing2
+
+  header: '&8&m&l------&r &a&lServers &8&m&l------'
+  # Placeholders registered in context of the server.
+  server: '{server_formatted} &f%online% &7Online Players'
+  footer: '&8&m&l---------------------'
+```
+
+Used to get a list of servers.
