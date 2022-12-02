@@ -46,6 +46,17 @@ messages:
   invalid_arguments: "{error_colour}Incorrect arguments. %command%"
 ```
 
+# Placeholders
+
+These placeholders can be used in any message.
+
+| placeholder | description |
+|-|-|
+| `<player>` | Returns the players name. |
+| `<server>` | Returns the name of the server. |
+| `<vanished` | Returns true if the player is in vanish. |
+| `<version>` | Returns the version of the plugin |
+
 # Conditional placeholders
 
 Create your own custom placeholders that can change depending on conditions.
