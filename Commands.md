@@ -35,8 +35,10 @@ commands:
     name: "staffchat"
     aliases: [ "sc" ]
     permission: "leaf.staffchat"
+    # Should the messages be logged in console?
+    log: true
     # %message% : The players message.
-    format: "{server_formatted} {rank_colour}<player> &7: {vanish_colour}%message%"
+    format: "{server_formatted}&r {rank_colour}<player>&r &7: {vanish_colour}%message%"
 
   find:
     type: "find"
@@ -109,15 +111,52 @@ commands:
     enable: true
     name: "servers"
     permission: "leaf.servers"
-
     order:
       - name_of_a_server
       - testing1
       - testing2
-
     header: '&8&m&l------&r &a&lServers &8&m&l------'
     # Placeholders registered in context of the server.
     server: '{server_formatted} &f%online% &7Online Players'
+    footer: '&8&m&l---------------------'
+
+  message:
+    type: "message"
+    enable: true
+    name: "globalmessage"
+    aliases: ["gmsg"]
+    not_found: "{error_colour}Player is not online."
+    message_self: "{error_colour}You cannot message yourself."
+    # Placeholders will parse in terms of the other player.
+    to: "&f✉ &7&ome -> &f&o<player> &7&o: &f&o%message%"
+    from: "&f✉ &f&o<player> -> &7&ome &7&o: &f&o%message%"
+
+  reply:
+    type: "reply"
+    enable: true
+    name: "globalreply"
+    aliases: [ "gr" ]
+    not_found: "{error_colour}You have no conversation to reply to."
+    # Placeholders will parse in terms of the other player.
+    to: "&f✉ &7&ome -> &f&o<player> &7&o<server> &7&o: &f&o%message%"
+    from: "&f✉ &f&o<player> &7&o<server> -> &7&ome &7&o: &f&o%message%"
+
+  history:
+    type: "history"
+    enable: true
+    name: "history"
+    not_found: "{error_colour}Player could not be found."
+    # Amount of sections on a page.
+    page_size: 5
+    # %page% : The number of the page the player is currently viewing.
+    # %page_amount% : The amount of pages they can see.
+    header: '&8&m&l------&r &a&l<player>''s History &7[&f%page%&7/&f%page_amount%&7] &8&m&l------'
+    # %event% : The history event.
+    # %server% : The server involved in the history.
+    # %date% : The date and time it occurred.
+    section: '&7- %event%&r %server%&r &7%date%'
+    # %page% : The number of the page the player is currently viewing.
+    # %page_amount% : The amount of pages they can see.Trfor (int i = 0; i< n;i++){
     footer: '&8&m&l---------------------'
 ```
 
@@ -152,7 +191,7 @@ command:
 
 # Command Types
 
-Every command must have a command type. It tells the plugin how the command should work.
+Every command must have a command type: it tells the plugin how the command should work.
 
 ## Alert
 
@@ -227,6 +266,33 @@ find:
 
 Used to get information about an online player.
 
+## History
+
+`Example`
+```yaml
+history:
+  type: "history"
+  enable: true
+  name: "history"
+  not_found: "{error_colour}Player could not be found."
+  # Amount of sections on a page.
+  page_size: 5
+  # %page% : The number of the page the player is currently viewing.
+  # %page_amount% : The amount of pages they can see.
+  header: '&8&m&l------&r &a&l<player>''s History &7[&f%page%&7/&f%page_amount%&7] &8&m&l------'
+  # %event% : The history event.
+  # %server% : The server involved in the history.
+  # %date% : The date and time it occurred.
+  section: '&7- %event%&r %server%&r &7%date%'
+  # %page% : The number of the page the player is currently viewing.
+  # %page_amount% : The amount of pages they can see.Trfor (int i = 0; i< n;i++){
+  footer: '&8&m&l---------------------'
+```
+
+> Requires arguments `[player]`
+
+Used to get a player's connection history. This command only works when the database is enabled.
+
 ## Info
 
 `Example`
@@ -277,6 +343,26 @@ Used to get a list of players.
 - Vanished players will only show if there is a player that is not able to vanish on the server and they have the same permission as the vanished player.
 - Console will show all players.
 
+## Message
+
+`Example`
+```yaml
+message:
+  type: "message"
+  enable: true
+  name: "globalmessage"
+  aliases: ["gmsg"]
+  not_found: "{error_colour}Player is not online."
+  message_self: "{error_colour}You cannot message yourself."
+  # Placeholders will parse in terms of the other player.
+  to: "&f✉ &7&ome -> &f&o<player> &7&o: &f&o%message%"
+  from: "&f✉ &f&o<player> -> &7&ome &7&o: &f&o%message%"
+```
+
+> Requires arguments `[player] [message]`
+
+Used to send a message to a player.
+
 ## Reload
 
 `Example`
@@ -291,6 +377,25 @@ reload:
 ```
 
 Used to reload the plugin.
+
+## Reply
+
+`Example`
+```yaml
+reply:
+  type: "reply"
+  enable: true
+  name: "globalreply"
+  aliases: [ "gr" ]
+  not_found: "{error_colour}You have no conversation to reply to."
+  # Placeholders will parse in terms of the other player.
+  to: "&f✉ &7&ome -> &f&o<player> &7&o<server> &7&o: &f&o%message%"
+  from: "&f✉ &f&o<player> &7&o<server> -> &7&ome &7&o: &f&o%message%"
+```
+
+> Requires arguments `[message]`
+
+Used to reply to a message.
 
 ## Report
 
