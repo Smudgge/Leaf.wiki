@@ -44,6 +44,8 @@ placeholders:
 messages:
 
   incorrect_arguments: "{error_colour}Incorrect arguments. %command%"
+  database_disabled: "{error_colour}Database disabled."
+  database_empty: "{error_colour}There are no records in the database."
 ```
 
 # Placeholders
