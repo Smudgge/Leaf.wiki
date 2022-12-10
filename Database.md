@@ -19,4 +19,4 @@ player_history_limit: 20
 
 The database is currently used to store:
 - A player's `UUID` and `Name` when they join the server.
-- A Player's connection history
+- A Player's connection history.
